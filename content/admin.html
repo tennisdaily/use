@@ -1,0 +1,23 @@
+<div class="max-w-3xl mx-auto px-4 py-8 admin-shell">
+<h1 class="font-display text-3xl font-bold text-emerald-950 mb-6">Espace rédaction</h1>
+<p id="admin-message" class="admin-message hidden" role="alert"></p>
+<form id="login-form" class="text-box space-y-4 hidden">
+<div><label class="field-label" for="login-id">Identifiant (e-mail)</label><input id="login-id" type="email" class="field-input" autocomplete="username" required></div>
+<div><label class="field-label" for="login-password">Mot de passe</label><input id="login-password" type="password" class="field-input" autocomplete="current-password" required></div>
+<button class="load-more-btn" type="submit">Se connecter</button>
+</form>
+<div id="admin-shell" class="hidden">
+<p class="admin-user"><span>Connecté</span> <button type="button" id="logout" class="copy-btn">Déconnexion</button></p>
+<div class="admin-tabs"><button type="button" class="admin-tab active" id="tab-write">Rédiger</button><button type="button" class="admin-tab" id="tab-mine">Mes articles</button></div>
+<form id="article-form" class="text-box space-y-4">
+<div><label class="field-label" for="f-title">Titre de l'article</label><input id="f-title" class="field-input" maxlength="200" required></div>
+<div><label class="field-label" for="f-category">Circuit</label><select id="f-category" class="field-input"><option value="ATP">Circuit ATP</option><option value="WTA">Circuit WTA</option><option value="ITF">Circuit ITF</option><option value="DIVERS">Divers</option></select></div>
+<div><label class="field-label" for="f-image">Photo de couverture (allégée automatiquement)</label><input id="f-image" type="file" accept="image/jpeg,image/png,image/webp" class="field-input">
+<div id="framing-wrap" class="framing-wrap hidden"><img id="preview" alt="Aperçu de la photo choisie"><div id="framing-grid" class="framing-grid absolute inset-0"></div></div></div>
+<div><label class="field-label" for="f-content">Contenu</label><textarea id="f-content" rows="14" class="field-input" required placeholder="## Sous-titre&#10;Texte normal. **mot en emphase**. [texte du lien](https://adresse)"></textarea>
+<p class="text-xs mt-1"><code>##</code> crée un sous-titre, <code>**texte**</code> une emphase, <code>[texte](https://adresse)</code> un lien.</p></div>
+<label class="check"><input type="checkbox" id="f-rights" required> J'ai le droit d'utiliser cette photo et ce texte.</label>
+<div class="flex gap-2"><button type="submit" id="f-submit" class="load-more-btn">Publier l'article</button><button type="button" id="f-cancel" class="copy-btn hidden">Annuler</button></div>
+</form>
+<div id="mine" class="space-y-4 hidden"></div>
+</div></div>
