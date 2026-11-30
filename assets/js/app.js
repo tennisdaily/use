@@ -1,6 +1,6 @@
 /* Pages publiques : menus, cookies, contact et fraîcheur des articles. Aucune bibliothèque. */
 (function () {
-    const { SITE, slugify, esc, chip, body, image, card, path } = window.DA;
+    const { SITE, slugify, esc, excerpt, chip, body, image, card, path } = window.DA;
     const $ = s => document.querySelector(s);
     const headers = { apikey: SITE.supabaseKey };
     const api = query => fetch(`${SITE.supabaseUrl}/rest/v1/${query}`, { headers }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -67,11 +67,45 @@
         btn.disabled = false;
     });
 
+    /* Accueil : « À la une » suit le dernier article sans attendre la reconstruction */
+    function updateHome(list, hero, items) {
+        const builtId = Number(list.dataset.max), top = items[0];
+        if (!top || Number(top.id) === builtId) return;
+        const old = items.find(a => Number(a.id) === builtId); // absent s'il a été supprimé
+        const fresh = items.filter(a => Number(a.id) > builtId);
+        if (!fresh.length && old) return;
+        const oldHref = hero.getAttribute('href'), oldImg = hero.querySelector('img');
+        // Si le nouveau « À la une » avait déjà sa carte, on reprend son lien et sa photo allégée
+        const existing = fresh.length ? null : [...list.children].find(c => c.getAttribute('href') === path(top));
+        const light = existing && existing.querySelector('img[srcset]');
+        const lead = light ? { ...top, img: { src: light.getAttribute('src'), srcset: light.getAttribute('srcset') } } : top;
+        hero.setAttribute('href', path(top));
+        hero.innerHTML = `${top.image ? image(lead, '(min-width:1152px) 1120px, 92vw', true) : ''}
+<div class="feature-overlay"><span class="score-chip ${chip(top.category)}"><span class="dot"></span>À LA UNE • ${esc(top.category)}</span><h2 class="feature-title mt-4">${esc(top.title)}</h2><p class="feature-text">${esc(excerpt(top.content, 180))}</p></div>`;
+        if (existing) existing.remove();
+        const added = fresh.slice(1);
+        if (old && fresh.length) added.push(old);
+        list.insertAdjacentHTML('afterbegin', added.map(a => card(a, list.dataset.level)).join(''));
+        if (old && fresh.length) { // l'ancien « À la une » redevient une carte, avec son lien et sa photo
+            const moved = list.children[added.length - 1];
+            moved.setAttribute('href', oldHref);
+            if (oldImg) {
+                oldImg.removeAttribute('fetchpriority');
+                oldImg.loading = 'lazy';
+                if (oldImg.hasAttribute('sizes')) oldImg.sizes = '(min-width:1024px) 360px, (min-width:768px) 50vw, 92vw';
+                moved.querySelector('.card-media').replaceChildren(oldImg);
+            }
+        }
+        while (list.children.length > 9) list.lastElementChild.remove();
+    }
+
     /* Articles publiés depuis la dernière construction : ajoutés en tête de liste */
     const list = $('[data-live]');
     if (list) {
         const { category, max, level } = list.dataset;
-        api(`articles?select=*&id=gt.${Number(max)}${category ? `&category=eq.${category}` : ''}&order=id.desc&limit=9`)
+        const hero = $('.feature-card');
+        if (hero) api('articles?select=*&order=id.desc&limit=10').then(items => updateHome(list, hero, items)).catch(() => {});
+        else api(`articles?select=*&id=gt.${Number(max)}${category ? `&category=eq.${category}` : ''}&order=id.desc&limit=9`)
             .then(items => { if (items.length) list.insertAdjacentHTML('afterbegin', items.map(a => card(a, level)).join('')); })
             .catch(() => {});
     }
