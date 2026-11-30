@@ -1,7 +1,7 @@
 /* Fonctions communes au générateur (Node) et au navigateur. */
 (function (root) {
     const SITE = {
-        url: 'https://deucee.shop',
+        url: 'https://deuceactu.fr',
         supabaseUrl: 'https://wywfqdlrlncvqvxznshm.supabase.co',
         supabaseKey: 'sb_publishable_PZ56ks1RrEOtoOw14hb2jg_-3zaZA3b', // clé publique
         analyticsId: 'G-Z08NHR82GZ',
@@ -20,7 +20,7 @@
     const chip = c => ({ ATP: 'chip-atp', WTA: 'chip-wta', ITF: 'chip-itf' }[c] || 'chip-divers');
 
     function link(text, url) {
-        const old = url.match(/^(?:https?:\/\/(?:www\.)?deucee\.shop\/|\/)?article\.html\?a=([\w-]*[a-z_-][\w-]*)$/i);
+        const old = url.match(/^(?:https?:\/\/(?:www\.)?(?:deucee\.shop|deuceactu\.fr)\/|\/)?article\.html\?a=([\w-]*[a-z_-][\w-]*)$/i);
         if (old) url = `/articles/${old[1]}.html`;
         if (!/^(https?:\/\/|mailto:|\/(?!\/))/i.test(url)) return text; // bloque javascript: etc.
         const external = /^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : '';
