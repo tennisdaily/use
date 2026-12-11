@@ -1,3 +1,4 @@
+
 // Construit tout le site dans dist/ à partir des articles Supabase.
 const fs = require('fs'), p = require('path'), crypto = require('crypto');
 const DA = require('./lib.js');
@@ -231,7 +232,7 @@ ${related.length ? `<aside class="mt-12"><h2 class="text-xl font-bold text-emera
         scripts: `<script src="/assets/vendor/supabase.js" defer></script>\n<script src="${v('/assets/js/admin.js')}" defer></script>`
     }));
     write('article.html', layout({
-        file: 'article.html', canonical: false, title: 'Article — Deuce Actu', description: "Article de Deuce Actu sur l'actualité du tennis.",
+        file: 'article.html', noindex: true, canonical: false, title: 'Article — Deuce Actu', description: "Article de Deuce Actu sur l'actualité du tennis.",
         main: `<div class="max-w-3xl mx-auto px-4 py-8"><p id="article-status" class="empty" role="status">Chargement de l'article…</p>
 <article id="article-wrap" data-dynamic class="hidden"><p><a href="/" class="back-link">← Retour</a></p><p><span id="article-chip"></span></p><h1 id="article-title" class="article-title"></h1><div class="article-meta"><time id="article-date"></time></div><div id="article-media" class="article-hero mb-8"></div><div id="article-content" class="article-body"></div></article></div>`
     }));
