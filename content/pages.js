@@ -1,8 +1,9 @@
+
 // Pages fixes. {{CONTACT}} est remplacé par l'adresse définie dans la variable CONTACT_EMAIL
 // (GitHub > Settings > Secrets and variables > Actions > Variables).
 const fs = require('fs'), path = require('path');
 module.exports = ({ hero, icon, esc }) => {
-    const mail = (process.env.CONTACT_EMAIL || '').trim();
+    const mail = (process.env.CONTACT_EMAIL || 'presse@deucee.shop').trim();
     const contact = mail
         ? `<a class="underline text-emerald-700 font-semibold" href="mailto:${esc(mail)}">${esc(mail)}</a>`
         : '<a class="underline text-emerald-700 font-semibold" href="/contact.html">notre formulaire de contact</a>';
